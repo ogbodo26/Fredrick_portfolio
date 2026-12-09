@@ -54,6 +54,14 @@ Push the repository to GitHub, then in Render:
 2. Select the repository and apply `render.yaml`.
 3. Deploy the `fredrick-portfolio` service.
 
+If creating a Docker-based Render web service instead, leave the **Root
+Directory** blank so Render finds the repository-root `Dockerfile`. Set
+`DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=.onrender.com`,
+and `DATABASE_URL` in the service environment (Render can populate the latter
+when you attach a Render PostgreSQL database). The Docker image builds the
+frontend, collects static files, runs database migrations on startup, and
+starts Gunicorn on Render's assigned port.
+
 After the first deploy, the app is available at its `.onrender.com` URL. To
 create an admin user, open the Render Shell for the web service and run:
 
