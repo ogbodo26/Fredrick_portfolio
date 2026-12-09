@@ -1,1 +1,40 @@
-# Fredrick_portfolio
+# Fredrick Ogbodo — Portfolio
+
+A responsive React portfolio backed by a Django REST API. The API serves the
+portfolio content and stores contact-form submissions in SQLite.
+
+## Requirements
+
+- Python 3.10+
+- Node.js 20+
+
+## Run locally
+
+In one terminal, start the API:
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+In a second terminal, start the frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the Vite URL shown in the terminal (usually `http://localhost:5173`).
+Vite proxies `/api` requests to Django at `http://127.0.0.1:8000`.
+
+Contact submissions are stored in the backend SQLite database at
+`backend/db.sqlite3` and can be reviewed at `http://127.0.0.1:8000/admin/`
+after creating a superuser. Set `DJANGO_SECRET_KEY` and `DJANGO_DEBUG=False`
+when deploying; configure `DJANGO_ALLOWED_HOSTS` and production CORS origins
+for your hosting environment.
