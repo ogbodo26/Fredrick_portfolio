@@ -61,3 +61,17 @@ create an admin user, open the Render Shell for the web service and run:
 cd backend
 python manage.py createsuperuser
 ```
+
+### GitHub Actions
+
+The workflow in `.github/workflows/ci.yml` runs Django checks and tests, builds
+the React frontend, and collects Django static files for every push or pull
+request targeting `main`.
+
+To deploy automatically after a successful `main` build:
+
+1. In Render, open the web service and copy its **Deploy Hook** URL.
+2. In GitHub, open **Settings > Secrets and variables > Actions**.
+3. Create a repository secret named `RENDER_DEPLOY_HOOK_URL` with the copied URL.
+
+Without this secret, CI will run normally but no deployment trigger is sent.
