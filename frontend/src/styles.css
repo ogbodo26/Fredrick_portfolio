@@ -70,19 +70,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .button-dark:hover { background: #2e4037; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
 .hero-aside { width: 100%; max-width: 380px; justify-self: end; padding-top: 12px; }
-.orbit-card { min-height: 380px; background: linear-gradient(145deg, #edf1e7, #dde6d5); border-radius: 48% 48% 18px 18px; border: 1px solid #dde3d6; padding: 27px 25px 19px; position: relative; overflow: hidden; box-shadow: 0 28px 70px rgba(37, 58, 43, .08); }
-.orbit-label { font: 500 8px var(--mono); letter-spacing: 1.15px; color: #6b796b; }
-.orbit-graphic { height: 282px; display: grid; place-items: center; position: relative; }
-.orbit { position: absolute; display: block; border: 1px solid rgba(77, 109, 66, .19); border-radius: 50%; transform: rotate(-28deg); }
-.orbit-one { width: 195px; height: 195px; }
-.orbit-two { width: 270px; height: 135px; }
-.orbit-three { width: 240px; height: 270px; transform: rotate(38deg); }
-.orbit-core { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--ink); color: var(--green); font: 800 27px var(--heading); letter-spacing: -2px; box-shadow: 0 9px 35px #19281e30; }
-.orbit-chip { position: absolute; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: 600 12px var(--mono); color: var(--ink); background: var(--green); box-shadow: 0 5px 16px #36442a18; }
-.chip-python { top: 52px; left: 87px; }
-.chip-django { right: 57px; top: 117px; background: #d7ddc9; }
-.chip-go { bottom: 40px; left: 86px; background: #c4e5e9; }
-.orbit-caption { display: flex; justify-content: space-between; align-items: center; padding-top: 13px; border-top: 1px solid #d5dccf; font-size: 10px; font-weight: 600; }
+.portrait-card { height: clamp(370px, 42vw, 440px); margin: 0; position: relative; overflow: hidden; border: 1px solid #d5dfce; border-radius: 48% 48% 18px 18px; background: #e4e9df; box-shadow: 0 28px 70px rgba(37, 58, 43, .12); }
+.portrait-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.portrait-label { position: absolute; z-index: 1; top: 25px; left: 50%; transform: translateX(-50%); padding: 9px 12px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(245,244,239,.88); color: #4c5c50; font: 500 8px var(--mono); letter-spacing: 1px; white-space: nowrap; backdrop-filter: blur(8px); }
+.portrait-caption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 19px; border-top: 1px solid rgba(23,36,31,.08); background: rgba(245,244,239,.94); backdrop-filter: blur(12px); }
+.portrait-caption > span:first-child { display: grid; gap: 5px; }
+.portrait-caption strong { font: 650 13px var(--heading); letter-spacing: -.3px; }
+.portrait-caption > span:first-child > span { color: #738076; font-size: 10px; }
+.portrait-mark { color: #90b94a; font: 800 21px var(--heading); letter-spacing: -2px; }
 .hero-aside-note { margin: 18px 0 0; text-align: right; font: 500 11px/1.7 var(--mono); color: #8a958c; }
 .scroll-cue { position: absolute; left: 0; bottom: 34px; display: flex; gap: 11px; align-items: center; font: 500 8px var(--mono); letter-spacing: 1px; color: #88938a; }
 .hero-coordinate { position: absolute; right: 0; bottom: 37px; font: 9px var(--mono); color: #a0a9a0; }
@@ -201,8 +196,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .site-header { padding-inline: 28px; }
   .hero { min-height: 610px; grid-template-columns: 1.15fr .85fr; }
   .hero h1 { font-size: clamp(47px, 7vw, 64px); letter-spacing: -4px; }
-  .orbit-card { min-height: 330px; padding-inline: 18px; }
-  .orbit-graphic { height: 245px; transform: scale(.85); }
   .intro-grid, .education-grid { grid-template-columns: 1fr; gap: 32px; }
   .intro-grid > .section-heading { display: flex; }
   .skills-grid { grid-template-columns: repeat(3, 1fr); }
@@ -229,8 +222,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .button { min-height: 45px; padding-inline: 14px; font-size: 11px; }
   .text-link { font-size: 11px; }
   .hero-aside { max-width: 330px; align-self: center; margin-top: 48px; }
-  .orbit-card { min-height: 326px; padding-inline: 22px; }
-  .orbit-graphic { height: 242px; }
+  .portrait-card { height: 390px; }
   .hero-aside-note { margin-top: 10px; }
   .scroll-cue { bottom: 26px; }
   .hero-coordinate { bottom: 29px; font-size: 8px; }

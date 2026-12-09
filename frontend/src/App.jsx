@@ -237,22 +237,22 @@ function App() {
           </div>
 
           <div className="hero-aside" aria-label="Developer profile">
-            <div className="orbit-card">
-              <span className="orbit-label">CURRENTLY LEARNING & BUILDING</span>
-              <div className="orbit-graphic">
-                <span className="orbit orbit-one" />
-                <span className="orbit orbit-two" />
-                <span className="orbit orbit-three" />
-                <span className="orbit-core">FO</span>
-                <span className="orbit-chip chip-python">Py</span>
-                <span className="orbit-chip chip-django">Dj</span>
-                <span className="orbit-chip chip-go">Go</span>
-              </div>
-              <div className="orbit-caption">
-                <span>Building with intention</span>
-                <ArrowDownRight size={17} />
-              </div>
-            </div>
+            <figure className="portrait-card">
+              <span className="portrait-label">MEET THE DEVELOPER</span>
+              <img
+                className="portrait-image"
+                src="/images/fredrick-ogbodo.png"
+                alt="Fredrick Ogbodo seated at a computer in a training room"
+                fetchPriority="high"
+              />
+              <figcaption className="portrait-caption">
+                <span>
+                  <strong>{profile.name}</strong>
+                  <span>Backend developer · Abuja, Nigeria</span>
+                </span>
+                <span className="portrait-mark" aria-hidden="true">FO.</span>
+              </figcaption>
+            </figure>
             <p className="hero-aside-note">Curious by nature.<br />Practical by design.</p>
           </div>
 
