@@ -15,6 +15,13 @@ class PortfolioApiTests(TestCase):
         self.assertEqual(response["Content-Type"], "text/html")
         self.assertContains(response, '<div id="root"></div>')
 
+    def test_owner_portrait_is_served_as_an_image(self):
+        response = self.client.get("/images/fredrick-ogbodo.png", secure=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "image/png")
+        self.assertGreater(sum(map(len, response.streaming_content)), 0)
+
     def test_portfolio_endpoint_returns_profile_and_projects(self):
         response = self.client.get("/api/v1/portfolio/", secure=True)
 

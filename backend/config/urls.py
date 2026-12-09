@@ -15,6 +15,15 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/", include("portfolio.urls")),
     path("", frontend, name="frontend"),
-    re_path(r"^assets/(?P<path>.*)$", serve, {"document_root": settings.FRONTEND_DIST_DIR / "assets"}),
+    re_path(
+        r"^assets/(?P<path>.*)$",
+        serve,
+        {"document_root": settings.FRONTEND_DIST_DIR / "assets"},
+    ),
+    re_path(
+        r"^images/(?P<path>.*)$",
+        serve,
+        {"document_root": settings.FRONTEND_DIST_DIR / "images"},
+    ),
     re_path(r"^.*$", frontend),
 ]
