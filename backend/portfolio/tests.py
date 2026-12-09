@@ -15,6 +15,14 @@ class PortfolioApiTests(TestCase):
         self.assertEqual(response["Content-Type"], "text/html")
         self.assertContains(response, '<div id="root"></div>')
 
+    def test_page_routes_support_direct_navigation(self):
+        for path in ("/about", "/work", "/experience", "/contact"):
+            with self.subTest(path=path):
+                response = self.client.get(path, secure=True)
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, '<div id="root"></div>')
+
     def test_owner_portrait_is_served_as_an_image(self):
         response = self.client.get("/images/fredrick-ogbodo.png", secure=True)
 

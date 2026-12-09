@@ -34,6 +34,14 @@ Open the Vite URL shown in the terminal (usually `http://localhost:5173`).
 The frontend is served at `/`; Vite proxies `/api/v1/` requests to Django at
 `http://127.0.0.1:8000`.
 
+The portfolio uses separate client-side pages at `/`, `/about`, `/work`,
+`/experience`, and `/contact`. Navigation updates the URL without reloading
+the app, and browser back/forward navigation is supported.
+
+Frontend code is organized under `frontend/src/components/` for shared UI and
+`frontend/src/pages/` for route-level views; `App.jsx` handles data loading and
+client-side navigation.
+
 The versioned API endpoints are `/api/v1/portfolio/` and `/api/v1/contact/`.
 
 Contact submissions are stored in the backend SQLite database at
