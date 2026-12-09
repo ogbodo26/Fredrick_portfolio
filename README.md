@@ -59,11 +59,13 @@ Push the repository to GitHub, then in Render:
 
 If creating a Docker-based Render web service instead, leave the **Root
 Directory** blank so Render finds the repository-root `Dockerfile`. Set
-`DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=.onrender.com`,
-and `DATABASE_URL` in the service environment (Render can populate the latter
-when you attach a Render PostgreSQL database). The Docker image builds the
-frontend, collects static files, runs database migrations on startup, and
-starts Gunicorn on Render's assigned port.
+`DJANGO_SECRET_KEY` and `DATABASE_URL` in the service environment (Render can
+populate the latter when you attach a Render PostgreSQL database). The image
+defaults `DJANGO_DEBUG` to `False` and Django automatically allows the
+`RENDER_EXTERNAL_HOSTNAME` Render assigns to the service. Add any custom domain
+to `DJANGO_ALLOWED_HOSTS`. The Docker image builds the frontend, collects
+static files, runs database migrations on startup, and starts Gunicorn on
+Render's assigned port.
 
 After the first deploy, the app is available at its `.onrender.com` URL. To
 create an admin user, open the Render Shell for the web service and run:
