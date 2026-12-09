@@ -38,3 +38,26 @@ Contact submissions are stored in the backend SQLite database at
 after creating a superuser. Set `DJANGO_SECRET_KEY` and `DJANGO_DEBUG=False`
 when deploying; configure `DJANGO_ALLOWED_HOSTS` and production CORS origins
 for your hosting environment.
+
+## Deploy on Render
+
+This repository includes `render.yaml` for a Blueprint deployment with:
+
+- A single Python web service for Django and the built React frontend
+- A managed PostgreSQL database
+- WhiteNoise static-file support
+- Automatic migrations and `collectstatic` during builds
+
+Push the repository to GitHub, then in Render:
+
+1. Choose **New > Blueprint**.
+2. Select the repository and apply `render.yaml`.
+3. Deploy the `fredrick-portfolio` service.
+
+After the first deploy, the app is available at its `.onrender.com` URL. To
+create an admin user, open the Render Shell for the web service and run:
+
+```bash
+cd backend
+python manage.py createsuperuser
+```
