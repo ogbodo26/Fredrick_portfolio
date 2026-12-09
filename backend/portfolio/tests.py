@@ -8,8 +8,15 @@ class PortfolioApiTests(TestCase):
     def setUp(self):
         self.client = APIClient()
 
+    def test_root_serves_the_frontend_application(self):
+        response = self.client.get("/", secure=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "text/html")
+        self.assertContains(response, '<div id="root"></div>')
+
     def test_portfolio_endpoint_returns_profile_and_projects(self):
-        response = self.client.get("/api/portfolio/")
+        response = self.client.get("/api/v1/portfolio/", secure=True)
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["name"], "Fredrick Ogbodo Nnamdi")
@@ -18,13 +25,14 @@ class PortfolioApiTests(TestCase):
 
     def test_contact_endpoint_saves_valid_submission(self):
         response = self.client.post(
-            "/api/contact/",
+            "/api/v1/contact/",
             {
                 "name": "Ada Example",
                 "email": "ada@example.com",
                 "message": "I'd like to discuss a project.",
             },
             format="json",
+            secure=True,
         )
 
         self.assertEqual(response.status_code, 201)
@@ -32,9 +40,10 @@ class PortfolioApiTests(TestCase):
 
     def test_contact_endpoint_rejects_invalid_email(self):
         response = self.client.post(
-            "/api/contact/",
+            "/api/v1/contact/",
             {"name": "Ada", "email": "not-an-email", "message": "Hello."},
             format="json",
+            secure=True,
         )
 
         self.assertEqual(response.status_code, 400)

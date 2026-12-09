@@ -43,7 +43,7 @@ function App() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch("/api/portfolio/", { signal: controller.signal })
+    fetch("/api/v1/portfolio/", { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Portfolio data could not be loaded.");
         return response.json();
@@ -125,7 +125,7 @@ function App() {
     const payload = Object.fromEntries(formData.entries());
 
     try {
-      const response = await fetch("/api/contact/", {
+      const response = await fetch("/api/v1/contact/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

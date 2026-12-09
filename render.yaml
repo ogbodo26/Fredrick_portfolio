@@ -11,7 +11,7 @@ services:
     plan: free
     buildCommand: ./build.sh
     startCommand: cd backend && gunicorn config.wsgi:application
-    healthCheckPath: /api/portfolio/
+    healthCheckPath: /api/v1/portfolio/
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
